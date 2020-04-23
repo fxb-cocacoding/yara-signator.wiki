@@ -86,6 +86,8 @@ https://github.com/fxb-cocacoding/smda-reader.git
 
 ### YARA-Signator:
 
+`yara-signator 0.3.1`
+
 Then you can finally build YARA-Signator:
 
 ```
@@ -100,3 +102,12 @@ The software is now usable and the binary package is located in the folder `targ
 
 No installation a la `make install` is necessary, you can do that in some folders as you have to provide URIs to the executables in the YARA-Signator configuration file.
 
+## First steps:
+
+Check this section to see how to get your first YARA-Rules!
+
+### Input data:
+
+You need proper input reports. Currently we only support smda reports. See how to get properly formatted input reports at section _How to generate Disassembly Reports_.
+
+When you have your stack of input reports, be sure to have a folder where all the reports are located in. Again, it is very important that very report has a correct `malpedia_filepath` and `family` entry containing the name in a format like `win.citadel`. If you are not sure if your reports are formatted correctly, check the example reports in the unit test resource directory in the smda-report repository.
