@@ -6,6 +6,12 @@ In this section we show all the information that is necessary to build a working
 
 You need to build the following software:
 
+### JAVA:
+
+`oracle-jdk-bin-1.8`
+
+This is the tested version we used, but we try to support all major JAVA versions and vendors. Feel free to use IBM/Oracle/OpenJDK/IceTeaJDK in every version >= 8 and open a bug report if the recent version is not supported. JAVA support issues will be handled with **priority**!
+
 ### YARA:
 
 `yara and yarac, version 3.8.0`
