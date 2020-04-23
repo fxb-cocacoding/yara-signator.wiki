@@ -101,12 +101,12 @@ The software is now usable and the binary package is located in the folder `targ
 No installation a la `make install` is necessary, you can do that in some folders as you have to provide URIs to the executables in the YARA-Signator configuration file.
 
 
-## First steps:
+# First steps:
 
 Check this section to see how to get your first YARA-Rules!
 
 
-### Input data:
+## Input data:
 
 You need proper input reports. Currently we only support smda reports. See how to get properly formatted input reports at section _How to generate Disassembly Reports_.
 
@@ -140,7 +140,7 @@ The folder full of smda reports can contain subdirectories etc. but be sure to p
 Feel free to ask for help or open a ticket if the input files are not readable. If the ticket is useless we can still just remove it. The process is kind of tricky and we work on that to make it more user-friendly.
 
 
-### Configuration:
+## Configuration:
 
 See this example configuration file to try to get a first impress of how to use YARA-Signator. To see all possible configurations, check out _Configuration of YARA-Signator_.
 
