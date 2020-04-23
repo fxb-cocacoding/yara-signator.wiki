@@ -112,6 +112,29 @@ You need proper input reports. Currently we only support smda reports. See how t
 
 When you have your stack of input reports, be sure to have a folder where all the reports are located in. Again, it is very important that very report has a correct `malpedia_filepath` and `family` entry containing the name in a format like `win.citadel`. If you are not sure if your reports are formatted correctly, check the example reports in the unit test resource directory in the smda-report repository.
 
+Short example for a properly generated SMDA report from Malpedia with correct metadata:
+
+```
+{
+ "architecture": "intel",
+ "base_addr": 4194304,
+ "bitness": 32,
+ "buffer_size": 90112,
+ "disassembly_errors": {},
+ "execution_time": 1.09353,
+ "filename": "",
+ "metadata": {
+  "family": "win.silence",
+  "malpedia_filepath": "win.silence/2017-10-12-downloader/6ba9118ba1ab2aec60f77b8728e8f365c55ad5bfa4f7400602d24a01dd013e33_dump7_0x00400000",
+  "message": "Analysis finished regularly."
+ },
+ "sha256": "61f92f6e0b9d505e50c0b5a4dfc628388a3cf9c6db009789aa0de3bf609a53dc",
+ "smda_version": "1.0.3",
+ "status": "ok",
+
+[...]
+```
+
 The folder full of smda reports can contain subdirectories etc. but be sure to place only valid smda reports and no other files (check your hidden files) there.
 
 Feel free to ask for help or open a ticket if the input files are not readable. If the ticket is useless we can still just remove it. The process is kind of tricky and we work on that to make it more user-friendly.
