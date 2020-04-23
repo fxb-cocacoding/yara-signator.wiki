@@ -282,6 +282,11 @@ The following points need to be customized to fit to your installation and/or en
 
 These are the connection details for your postgres installation. Per default you should have a postgres user without passphrase. If you want to increase the security, use a password protected user. The database privileges should be wide enough to create databases, tables, partitions and indexes plus editing, dropping and deleting them. No new users are created by that user, so you should stay away from using default root users etc.
 
+**VERY IMPORTANT**:
+* The database name is important. If the database already exists, it will be **dropped** (This means your data is gone) within the first 30 seconds of the program execution.
+* Do not use a productive dbms server, it will become unresponsive.
+* Use enough powerful hardware and a good configuration
+
 `"smda_path": "/home/fxb/mount/cruzialpostgres/datastore/smda_report_output/"`
 
 This shall point to your directory containing all reports you want to process.
