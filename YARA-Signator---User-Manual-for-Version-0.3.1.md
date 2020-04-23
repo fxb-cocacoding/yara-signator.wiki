@@ -251,10 +251,10 @@ See this example configuration file to try to get a first impress of how to use 
 The following points need to be customized to fit to your installation and/or environment:
 
 ```
-  "db_connection_string": "jdbc:postgresql://127.0.0.1/",
-  "db_user": "postgres",
-  "db_password": "",
-  "db_name": "release_0_3_1",
+"db_connection_string": "jdbc:postgresql://127.0.0.1/",
+"db_user": "postgres",
+"db_password": "",
+"db_name": "release_0_3_1",
 ```
 
 These are the connection details for your postgres installation. Per default you should have a postgres user without passphrase. If you want to increase the security, use a password protected user. The database privileges should be wide enough to create databases, tables, partitions and indexes plus editing, dropping and deleting them. No new users are created by that user, so you should stay away from using default root users etc.
@@ -293,17 +293,19 @@ This is a developer feature to reduce the input files (to currently 350). Useful
 Useful if the program crashes after on of the following steps.
 
 ```
-  "skipSMDAInsertions": false,
-  "skipUniqueNgramTableCreation": false,
-  "skipYaraRuleGeneration": false,
-  "skipRuleValidation": false,
-  "skipNextGen": false,
+"skipSMDAInsertions": false,
+"skipUniqueNgramTableCreation": false,
+"skipYaraRuleGeneration": false,
+"skipRuleValidation": false,
+"skipNextGen": false,
 ```
 
 These steps are the core components of our approach. If you want to resume after a crash, e.g. wrong yarac path etc., then you can change the respective value from `false` to `true`.
 
-`"insertion_threads": 16`
-`"rulebuilder_threads": 8`
+```
+"insertion_threads": 16
+"rulebuilder_threads": 8
+```
 
 These are the values that change the runtime performance. A recommended value is to use `number of cpu threads * 2` as a value for `insertion_threads` (although more than 64 should be not that fast any more since disk IO might become a problem at a certain point).
 
