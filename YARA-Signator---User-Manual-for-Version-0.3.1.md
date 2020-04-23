@@ -299,8 +299,10 @@ This points to Malpedia. To get access, contact @push_pnx. Clone the complete Ma
 
 This is the folder where the YARA-Rules are stored and regenerated during the run.
 
-`"yaraBinary": "/home/fxb/git/yara-3.8.0/yara"`
-`"yaracBinary": "/home/fxb/git/yara-3.8.0/yarac"`
+```
+"yaraBinary": "/home/fxb/git/yara-3.8.0/yara"
+"yaracBinary": "/home/fxb/git/yara-3.8.0/yarac"
+```
 
 Both need to be changed to your local, self-compiled (and outdated..) YARA version.
 
