@@ -1,13 +1,17 @@
+# Getting Started:
+
+In this section we show all the information that is needed to build a working copy of YARA-Signator and 
+
 ## Installation guidelines:
 
 You need to build the following software:
 
-# YARA:
+### YARA:
 
 `yara and yarac, version 3.8.0`
 We plan to support recent versions, but currently not possible
 
-# Capstone Daemon:
+### Capstone Daemon:
 
 `capstone_daemon, version 0.3.0`
 Here the versioning should not be a problem, feel free to open bug reports either here
