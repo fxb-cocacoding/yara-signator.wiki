@@ -96,18 +96,39 @@ cd yara-signator
 mvn package
 ```
 
-### A few last words before usage
-
 The software is now usable and the binary package is located in the folder `target`.
 
 No installation a la `make install` is necessary, you can do that in some folders as you have to provide URIs to the executables in the YARA-Signator configuration file.
 
+
 ## First steps:
 
 Check this section to see how to get your first YARA-Rules!
+
 
 ### Input data:
 
 You need proper input reports. Currently we only support smda reports. See how to get properly formatted input reports at section _How to generate Disassembly Reports_.
 
 When you have your stack of input reports, be sure to have a folder where all the reports are located in. Again, it is very important that very report has a correct `malpedia_filepath` and `family` entry containing the name in a format like `win.citadel`. If you are not sure if your reports are formatted correctly, check the example reports in the unit test resource directory in the smda-report repository.
+
+The folder full of smda reports can contain subdirectories etc. but be sure to place only valid smda reports and no other files (check your hidden files) there.
+
+Feel free to ask for help or open a ticket if the input files are not readable. If the ticket is useless we can still just remove it. The process is kind of tricky and we work on that to make it more user-friendly.
+
+
+### Configuration:
+
+See this example configuration file to try to get a first impress of how to use YARA-Signator. To see all possible configurations, check out _Configuration of YARA-Signator_.
+
+```
+example config file
+```
+
+The following points need to be customized to fit to your installation and/or environment:
+
+# Operating Systems and Platforms.
+
+Currently only recent or popular Linux distributions are supported. We develop on Gentoo Linux systems and test on Ubuntu, so these are in fact the best tested distributions. But there should be no problems using any other distribution from Arch over Debian to RedHat or CentOS.
+
+Windows or macOS support is not planed.
