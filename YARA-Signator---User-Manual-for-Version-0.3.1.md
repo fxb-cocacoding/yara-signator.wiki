@@ -122,10 +122,195 @@ Feel free to ask for help or open a ticket if the input files are not readable. 
 See this example configuration file to try to get a first impress of how to use YARA-Signator. To see all possible configurations, check out _Configuration of YARA-Signator_.
 
 ```
-example config file
+{
+  "smda_path": "/home/fxb/mount/cruzialpostgres/datastore/smda_report_output/",
+  "malpedia_path": "/home/fxb/mount/cruzialpostgres/datastore/malpedia/",
+  "output_path": "/home/fxb/mount/cruzialpostgres/datastore/yara-output/",
+  "yaraBinary": "/home/fxb/git/yara-3.8.0/yara",
+  "yaracBinary": "/home/fxb/git/yara-3.8.0/yarac",
+  "malpediaEvalScript": "/home/fxb/codingspace/uni/bachelorthesis/yara-signator/src/main/python/malpedia_evaluation.py",
+  "malpediaEvalScriptOutput": "/tmp/95268496.json",
+  "reduceInputForDebugging": false,
+  "resumeFolder": "",
+
+  "db_connection_string": "jdbc:postgresql://127.0.0.1/",
+  "db_user": "postgres",
+  "db_password": "",
+  "db_name": "release_0_3_1",
+
+  "skipSMDAInsertions": false,
+  "skipUniqueNgramTableCreation": false,
+  "skipYaraRuleGeneration": false,
+  "skipRuleValidation": false,
+  "skipNextGen": false,
+
+  "insertion_threads": 16,
+  "rulebuilder_threads": 8,
+
+  "shuffle_seed": 12345678,
+  "minInstructions": 100,
+  "batchSize": 5000,
+  "instructionLimitPerFamily": 15000000,
+  "ng_recursion_limit": 1,
+
+  "reportStatistics": true,
+  "reportFileName": "report.csv",
+  "duplicatesInsideSamplesEnabled": false,
+  "permitOverlappingNgrams": true,
+  "wildcardConfigEnabled": true,
+  "rankingOptimizerEnabled": true,
+  "scoreCommentEnabled": true,
+  "prettifyEnabled": true,
+
+  "wildcardConfig": [
+    {
+      "wildcardOperator": "callsandjumps"
+    },
+    { 
+      "wildcardOperator": "datarefs"
+    },
+    { 
+      "wildcardOperator": "binvalue"
+    }
+  ],
+
+  "rankingConfig": [
+    {
+      "ranker": "rankPerNgramScore",
+      "limit": 5000
+    }
+  ],
+
+  "nextGenConfig": [
+    { 
+      "rankingConfig": [
+        {
+          "ranker": "rankPerNgramScore",
+          "limit": 5000
+        }
+      ],
+      "nextGenOperator": "CandidateOne",
+      "rounds": 1,
+      "permitOverlappingNgrams": false,
+      "yara_condition": "7 of them",
+      "yara_condition_limit": 7,
+      "nextGenBreakout": {
+        "score": "f_score",
+        "score_limit": 0.9,
+        "FPs_allowed": true
+      }
+    },
+    { 
+      "rankingConfig": [
+        {
+          "ranker": "rankPerNgramScore",
+          "limit": 5000
+        }
+      ],
+      "nextGenOperator": "ParseMalpediaEval",
+      "rounds": 10,
+      "permitOverlappingNgrams": false,
+      "yara_condition": "1 of them",
+      "yara_condition_limit": 7,
+      "nextGenBreakout": {
+        "score": "f_score",
+        "score_limit": 0.9,
+        "FPs_allowed": true
+      }
+    },
+    { 
+      "rankingConfig": [
+        {
+          "ranker": "rankPerNgramScore",
+          "limit": 5000
+        }
+      ],
+      "nextGenOperator": "CandidateOne",
+      "rounds": 2,
+      "permitOverlappingNgrams": false,
+      "yara_condition": "7 of them",
+      "yara_condition_limit": 7,
+      "nextGenBreakout": {
+        "score": "f_score",
+        "score_limit": 0.9,
+        "FPs_allowed": true
+      }
+    }
+  ],
+
+  "n": [
+    4,
+    5,
+    6,
+    7
+  ]
+
+}
 ```
 
 The following points need to be customized to fit to your installation and/or environment:
+
+```
+  "db_connection_string": "jdbc:postgresql://127.0.0.1/",
+  "db_user": "postgres",
+  "db_password": "",
+  "db_name": "release_0_3_1",
+```
+
+These are the connection details for your postgres installation. Per default you should have a postgres user without passphrase. If you want to increase the security, use a password protected user. The database privileges should be wide enough to create databases, tables, partitions and indexes plus editing, dropping and deleting them. No new users are created by that user, so you should stay away from using default root users etc.
+
+`"smda_path": "/home/fxb/mount/cruzialpostgres/datastore/smda_report_output/"`
+
+This shall point to your directory containing all reports you want to process.
+
+`"malpedia_path": "/home/fxb/mount/cruzialpostgres/datastore/malpedia/"`
+
+This points to Malpedia. To get access, contact @push_pnx. Clone the complete Malpedia repository and add this folder here. The Malpedia folder has to be called `malpedia/` (important!). It is the folder that contains the hidden `.git` folder. If this is not configured correctly, you may screw up the evaluation steps (leading to bad signatures).
+
+`"output_path": "/home/fxb/mount/cruzialpostgres/datastore/yara-output/"`
+
+This is the folder where the YARA-Rules are stored and regenerated during the run.
+
+`"yaraBinary": "/home/fxb/git/yara-3.8.0/yara"`
+`"yaracBinary": "/home/fxb/git/yara-3.8.0/yarac"`
+
+Both need to be changed to your local, self-compiled (and outdated..) YARA version.
+
+`"malpediaEvalScript": "/home/fxb/codingspace/uni/bachelorthesis/yara-signator/src/main/python/malpedia_evaluation.py"`
+
+This is the malpedia evaluation script. It is located in the repository you cloned to build YARA-Signator, located in src/main/python/malpedia_evaluation.py`.
+
+`"malpediaEvalScriptOutput": "/tmp/95268496.json"`
+
+It is not necessary to overwrite this default value, but the file is overridden multiple times. Be sure to use a file name that is not used yet, otherwise the file will be erased.
+
+`"reduceInputForDebugging": false`
+
+This is a developer feature to reduce the input files (to currently 350). Useful if you want to run against a large corpus but want to inspect why the program crashed at a certain point.
+
+`"resumeFolder": ""`
+
+Useful if the program crashes after on of the following steps.
+
+```
+  "skipSMDAInsertions": false,
+  "skipUniqueNgramTableCreation": false,
+  "skipYaraRuleGeneration": false,
+  "skipRuleValidation": false,
+  "skipNextGen": false,
+```
+
+These steps are the core components of our approach. If you want to resume after a crash, e.g. wrong yarac path etc., then you can change the respective value from `false` to `true`.
+
+`"insertion_threads": 16`
+`"rulebuilder_threads": 8`
+
+These are the values that change the runtime performance. A recommended value is to use `number of cpu threads * 2` as a value for `insertion_threads` (although more than 64 should be not that fast any more since disk IO might become a problem at a certain point).
+
+The number of `rulebuilder_threads` should be the number of cpu cores. Be sure to use the same number of cores when running `capstone_server` as they will communicate.
+
+Details about other configurations and operation modes, engines etc. can be found at the respective wiki pages.
+
 
 # Operating Systems and Platforms.
 
