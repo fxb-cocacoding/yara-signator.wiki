@@ -311,6 +311,10 @@ These are the values that change the runtime performance. A recommended value is
 
 The number of `rulebuilder_threads` should be the number of cpu cores. Be sure to use the same number of cores when running `capstone_server` as they will communicate.
 
+You can choose several rankers by writing just the name of the ranker defined in the ranking factory.
+You can choose different prefilters at the wildcardConfig section based on the name of the prefilters (in another factory file).
+They are always executed in the same order as written in the config file. If you want to create custom filters and rankers, the factory files should be a good entry point. The design is very modular, so your should be able to integrate your own filters very quick by just creating a new class, adding it to the factory class and compile again. A real plugin interface for external jar/class files is a TODO.
+
 Details about other configurations and operation modes, engines etc. can be found at the respective wiki pages.
 
 
