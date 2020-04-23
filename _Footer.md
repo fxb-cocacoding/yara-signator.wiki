@@ -1,0 +1,1 @@
+YARA-Signator - yara-signator (at) cocacoding (dot) com - 2020 Felix Bilstein - Apache License 2.0
