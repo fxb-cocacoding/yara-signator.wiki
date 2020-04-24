@@ -142,7 +142,7 @@ Feel free to ask for help or open a ticket if the input files are not readable. 
 
 ## Configuration:
 
-See this example configuration file to try to get a first impress of how to use YARA-Signator. To see all possible configurations, check out _Configuration of YARA-Signator_.
+See this example configuration file to try to get a first impress of how to use YARA-Signator. To see all possible configurations, check out _Configuration of YARA-Signator_. The configuration file has to be placed in your home directory at `~/.yarasignator.conf`. The name cannot be changed.
 
 ```
 {
