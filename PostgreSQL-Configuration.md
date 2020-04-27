@@ -211,4 +211,4 @@ The memory a single transaction can use without using disk io. For this exact ve
 
 https://www.postgresql.org/docs/11/runtime-config-resource.html
 
-It might be possible to tune the database server even more if you have a dedicated device for YARA-Signator or even a dedicated database server. These settings worked like a charm on a workstation with typical office application (GCC, Eclipse, Firefox with 200+ tabs, etc). Although the memory is usually good used and only 2 GiB are left. If SQL queries start crashing it is possible that your queries were too resource-consuming and you need to reduce the buffers.
+It might be possible to tune the database server even more if you have a dedicated device for YARA-Signator or even a dedicated database server. These settings worked like a charm on a workstation with typical office applications (GCC, Eclipse, Firefox with 200+ tabs, etc). The memory is widely allocated and only around 2 GiB are left (Around 6-8 GiB uses the JAVA virtual machine for YARA-Signator). If SQL queries start crashing it is possible that your queries were too resource-consuming and you need to reduce the buffers.
