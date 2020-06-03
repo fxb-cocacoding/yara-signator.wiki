@@ -31,7 +31,7 @@ https://virustotal.github.io/yara/
 
 ### Capstone Daemon:
 
-`capstone_daemon, version 0.3.0`
+`capstone_daemon, version 0.4.0`
 
 Here the versioning should not be a problem, feel free to open bug reports either here or if the problem is more specific to capstone_daemon, open them there.
 
@@ -50,7 +50,7 @@ The installation of PostgreSQL is recommended via packetmanager of your distribu
 
 ### java2yara:
 
-`java2yara 0.3.0`
+`java2yara 0.4.0`
 
 You need a copy of the library java2yara to build YARA-Signator.
 
@@ -58,7 +58,7 @@ You need a copy of the library java2yara to build YARA-Signator.
 git clone https://github.com/fxb-cocacoding/java2yara.git
 cd java2yara
 mvn package
-mvn install:install-file -Dfile=target/java2yara-0.3.0-SNAPSHOT.jar -DpomFile=pom.xml
+mvn install:install-file -Dfile=target/java2yara-0.4.0-SNAPSHOT.jar -DpomFile=pom.xml
 ```
 
 See more information on the page of the project:
@@ -68,7 +68,7 @@ https://github.com/fxb-cocacoding/java2yara.git
 
 ### smda-reader:
 
-`smda-reader 0.3.0`
+`smda-reader 0.4.0`
 
 You need a copy of the library smda-reader to build YARA-Signator.
 
@@ -76,7 +76,7 @@ You need a copy of the library smda-reader to build YARA-Signator.
 git clone https://github.com/fxb-cocacoding/smda-reader.git
 cd smda-reader
 mvn package
-mvn install:install-file -Dfile=target/smda-reader-0.3.0-SNAPSHOT.jar -DpomFile=pom.xml
+mvn install:install-file -Dfile=target/smda-reader-0.4.0-SNAPSHOT.jar -DpomFile=pom.xml
 ```
 
 See more information on the page of the project:
@@ -86,7 +86,7 @@ https://github.com/fxb-cocacoding/smda-reader.git
 
 ### YARA-Signator:
 
-`yara-signator 0.3.1`
+`yara-signator 0.4.0`
 
 Then you can finally build YARA-Signator:
 
